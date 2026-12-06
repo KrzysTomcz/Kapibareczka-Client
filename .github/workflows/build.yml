@@ -16,7 +16,11 @@ jobs:
 
       - name: Unzip project
         run: |
-          ZIP=$(ls *.zip | head -n 1)
+          if [ -f kapibareczka-client.zip ]; then
+            ZIP=kapibareczka-client.zip
+          else
+            ZIP=$(ls *.zip | head -n 1)
+          fi
           echo "Using $ZIP"
           mkdir -p _src
           unzip -q -o "$ZIP" -d _src
@@ -44,4 +48,3 @@ jobs:
           name: Kapibareczka-Client-jar
           path: ${{ env.PROJECT_DIR }}/build/libs/*.jar
           if-no-files-found: error
-          
