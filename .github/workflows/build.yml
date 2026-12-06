@@ -17,7 +17,11 @@ jobs:
         run: |
           mkdir -p src_extracted
           unzip -q *.zip -d src_extracted
-          mv src_extracted/Kapibareczka-Client/* .
+          if [ -d "src_extracted/Kapibareczka-Client" ]; then
+            mv src_extracted/Kapibareczka-Client/* .
+          else
+            mv src_extracted/* .
+          fi
           rm -rf src_extracted
 
       - name: Skonfiguruj Javę (JDK 21)
@@ -26,8 +30,13 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
+      - name: Skonfiguruj Gradle (wersja 8.8)
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
       - name: Zbuduj projekt (.jar)
-        run: gradle build
+        run: gradle build --stacktrace
 
       - name: Zmień nazwę pliku JAR na Kapibareczka Client.jar
         run: |
