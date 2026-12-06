@@ -30,10 +30,10 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Skonfiguruj Gradle (wersja 8.8)
+      - name: Skonfiguruj Gradle (wersja 8.12)
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.8'
+          gradle-version: '8.12'
 
       - name: Zbuduj projekt (.jar)
         run: gradle build --stacktrace
